@@ -222,6 +222,7 @@ class _AiHelperPageState extends State<AiHelperPage> {
                               alpha: 0.6,
                             ),
                             fontSize: 12,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                         Spacer(),

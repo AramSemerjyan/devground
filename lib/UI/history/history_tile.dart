@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dartpad_lite/core/extension/file_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../utils/app_colors.dart';
 
@@ -49,6 +50,16 @@ class HistoryTile extends StatelessWidget {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            IconButton(
+              icon: const Icon(
+                Icons.copy_rounded,
+                color: AppColor.mainGreyLighter,
+              ),
+              tooltip: 'Copy path',
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: file.path));
+              },
+            ),
             IconButton(
               icon: const Icon(Icons.folder, color: AppColor.mainGreyLighter),
               onPressed: () {
